@@ -194,21 +194,32 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
 .qris-tabs button{height:36px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted)}
 .qris-tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
 
-/* Kartu QRIS Permanen Besar */
-.qris-card-box{background:#fff;border:1.5px solid #E2E8F0;border-radius:16px;padding:16px 14px 12px;text-align:center;color:#0F172A;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.qris-card-box::before{content:"";position:absolute;left:-24px;top:38%;width:48px;height:90px;background:#DC2626;transform:rotate(25deg)}
-.qris-card-box::after{content:"";position:absolute;right:-24px;bottom:-10px;width:65px;height:90px;background:#DC2626;transform:rotate(25deg)}
-.qris-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;position:relative;z-index:1}
-.qris-merchant{font-size:17px;font-weight:800;color:#111;margin:2px 0;position:relative;z-index:1}
-.qris-nmid{font-size:12px;color:#475569;font-family:'JetBrains Mono',monospace;margin-bottom:10px;position:relative;z-index:1}
-.qris-qr-frame{width:235px;height:235px;margin:0 auto;padding:8px;background:#fff;border-radius:12px;border:1px solid #E2E8F0;position:relative;z-index:1;display:grid;place-items:center}
-.qris-qr-frame img{width:100%;height:100%;object-fit:contain;display:block}
-.qris-foot{font-size:10px;color:#64748B;margin-top:10px;font-weight:700;position:relative;z-index:1}
+/* Kartu QRIS Ala DANA Bisnis Besar & Jelas */
+.dana-qris-wrap{text-align:center;color:#111}
+.dana-qris-title{font-size:19px;font-weight:800;color:#1E293B;letter-spacing:-0.2px}
+.dana-qris-nmid{font-size:12px;color:#64748B;font-family:'JetBrains Mono',monospace;margin-top:2px;margin-bottom:8px}
+.dana-qris-logo{font-weight:900;font-size:21px;letter-spacing:1.5px;color:#0F172A;display:inline-flex;align-items:center;gap:4px;margin-bottom:10px}
+.dana-qris-card{width:100%;max-width:340px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.12);overflow:hidden;border:1px solid #E2E8F0;position:relative}
+.dana-qris-qr-area{padding:18px 18px 14px;position:relative;background:#fff;display:grid;place-items:center}
+.dana-qris-qr-area::before{content:"";position:absolute;left:-18px;top:16%;width:36px;height:105px;background:#E11D48;transform:rotate(22deg);border-radius:6px}
+.dana-qris-qr-area::after{content:"";position:absolute;right:-16px;bottom:-14px;width:72px;height:95px;background:#E11D48;transform:rotate(22deg);border-radius:6px}
+.dana-qris-qr-area img{width:100%;max-width:270px;aspect-ratio:1/1;object-fit:contain;position:relative;z-index:2;display:block;background:#fff}
+.dana-qris-banner{background:#0E4DA4;color:#fff;padding:11px 12px;font-weight:800;font-size:14px;letter-spacing:1.2px;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;z-index:3}
+.dana-qris-banner span.dot{width:14px;height:14px;border-radius:50%;background:#38BDF8;display:inline-block;border:2px solid #fff}
 
-.seabank-box{background:linear-gradient(135deg,#FF5722,#FF8A00);color:#fff;border-radius:14px;padding:18px 16px;text-align:left;position:relative;overflow:hidden}
+/* Foto QRIS Custom Ukuran Penuh Tanpa Bingkai Ganda */
+.custom-qris-full{width:100%;max-width:350px;margin:0 auto;display:block;border-radius:16px;box-shadow:0 8px 26px rgba(0,0,0,.14);border:1px solid #E2E8F0;background:#fff;object-fit:contain;max-height:60dvh}
+
+/* Layar Penuh (Full-Screen Overlay) Saat Tekan Pin QRIS */
+.qris-fullscreen{position:absolute;inset:0;background:#F3F4F6;z-index:65;display:none;flex-direction:column;padding:calc(14px + var(--safe-t)) 16px calc(18px + var(--safe-b));overflow-y:auto}
+.qris-fullscreen.on{display:flex;animation:fade .2s ease}
+.qris-fs-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 0}
+.qris-close-circle{width:46px;height:46px;border-radius:50%;background:#9CA3AF;color:#fff;display:grid;place-items:center;margin:10px auto 4px;font-size:20px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+
+.seabank-box{background:linear-gradient(135deg,#FF5722,#FF8A00);color:#fff;border-radius:16px;padding:20px 18px;text-align:left;position:relative;overflow:hidden;width:100%;max-width:340px;margin:0 auto}
 .seabank-box small{opacity:.85;font-size:11px;display:block}
-.seabank-box .rek{font-size:24px;font-weight:800;letter-spacing:1px;margin:6px 0}
-.copy-btn{background:rgba(255,255,255,.22);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.seabank-box .rek{font-size:25px;font-weight:800;letter-spacing:1px;margin:6px 0}
+.copy-btn{background:rgba(255,255,255,.22);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;margin-top:8px}
 
 /* struk */
 .receipt{background:#fff;border-radius:6px;padding:18px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#111;position:relative}
@@ -272,7 +283,7 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
 .drawer .foot small{display:block;text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
 
 /* toast & sheet */
-.toast{position:absolute;left:50%;top:calc(16px + var(--safe-t));transform:translate(-50%,-100px);background:var(--dark);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:70;transition:.3s;white-space:nowrap}
+.toast{position:absolute;left:50%;top:calc(16px + var(--safe-t));transform:translate(-50%,-100px);background:var(--dark);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:80;transition:.3s;white-space:nowrap}
 .toast.on{transform:translate(-50%,0)}
 .sheet-wrap{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none;align-items:flex-end}
 .sheet-wrap.on{display:flex}
@@ -429,7 +440,7 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
       
       <div id="boxQrisImg"></div>
       
-      <div id="boxSeaBank" style="display:none" class="card">
+      <div id="boxSeaBank" style="display:none">
         <div class="seabank-box">
           <small>TRANSFER BANK • SEABANK</small>
           <div class="rek mono" id="sbNumDisplay">901607761619</div>
@@ -514,6 +525,19 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
   <div class="scroll" id="profilBody"></div>
 </section>
 
+<!-- LAYAR PENUH QRIS WARUNG (ALA DANA BISNIS) -->
+<div class="qris-fullscreen" id="qrisFull">
+  <div class="qris-tabs" style="max-width:340px;width:100%;margin:0 auto 10px">
+    <button class="on" id="fsTabQris" onclick="openQuickQris('qris')">📱 QRIS Warung</button>
+    <button id="fsTabSb" onclick="openQuickQris('seabank')">🧡 SeaBank</button>
+  </div>
+  <div class="qris-fs-body" id="qrisFsBody"></div>
+  <div style="text-align:center">
+    <button class="qris-close-circle" onclick="closeQuickQris()">✕</button>
+    <div style="font-size:11px;font-weight:700;color:#6B7280;letter-spacing:.5px">TUTUP</div>
+  </div>
+</div>
+
 <!-- TAB BAR -->
 <div class="tabbar hide" id="tabbar">
   <button class="tab" data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</button>
@@ -529,7 +553,7 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
 <aside class="drawer" id="drawer">
   <div class="top"><div class="avatar" id="dAv">BS</div><b id="dName" style="font-size:16px">Bu Sari</b><div style="font-size:12px;opacity:.85" id="dStore">Office One, Konter • Buka</div></div>
   <nav id="dnav"></nav>
-  <div class="foot"><button class="btn btn-ghost" style="height:44px" onclick="closeShop()">Tutup Toko</button><small>Kasir Toko Pro v2.1</small></div>
+  <div class="foot"><button class="btn btn-ghost" style="height:44px" onclick="closeShop()">Tutup Toko</button><small>Kasir Toko Pro v2.2</small></div>
 </aside>
 
 <div class="sheet-wrap" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheetBody"></div></div>
@@ -541,7 +565,7 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
 <script>
 // Payload QRIS Permanen: Office One, Konter (NMID: ID1026659087120)
 const QRIS_PAYLOAD = "00020101021126610014ID.CO.BRI.WWW01189360091500000000000215ID10266590871200303UMI51440014ID.CO.QRIS.WWW0215ID10266590871200303UMI5204481253033605802ID5918Office One, Konter6010MUARA ENIM61053117162070703A016304B19A";
-const DEFAULT_QRIS_URL = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=4&data=" + encodeURIComponent(QRIS_PAYLOAD);
+const DEFAULT_QRIS_URL = "https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=4&data=" + encodeURIComponent(QRIS_PAYLOAD);
 
 const I={
  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -647,52 +671,64 @@ function renderHome(){const g=greet(),t=today();
  $('recentList').innerHTML=R.length?R.map(trxRow).join(''):'<div class="empty">Belum ada transaksi hari ini.<br>Ketuk <b>Mulai Jual</b> untuk mulai.</div>';}
 const trxRow=t=>`<div class="it" onclick="showReceipt(${t.no})" style="cursor:pointer"><div class="thumb">${t.method.includes('QRIS')||t.method==='SeaBank'?'📱':t.method==='Kasbon'?'📒':'💵'}</div><div class="t"><b class="mono">#${String(t.no).padStart(4,'0')}</b><span>${new Date(t.time).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})} • ${esc(t.method)}${t.cust?' • '+esc(t.cust):''}</span></div><b class="mono">${rp(t.total)}</b></div>`;
 
-/* KARTU QRIS PERMANEN & POPUP PIN CEPAT */
+/* TAMPILAN QRIS BESAR ALA DANA BISNIS (BEBAS BINGKAI GANDA) */
 function buildQrisCardHTML(totalAmount=0){
-  const imgSrc = S.qrisImg || DEFAULT_QRIS_URL;
+  const badgeTagihan = totalAmount>0
+    ? `<div style="background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;padding:8px 16px;border-radius:99px;margin-bottom:12px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px"><span>Tagihan:</span><b class="mono" style="font-size:18px;color:#1D4ED8">${rp(totalAmount)}</b></div>`
+    : '';
+
+  // Jika user meng-upload gambar JPG sendiri, tampilkan penuh ukuran besar tanpa bingkai ganda
+  if(S.qrisImg){
+    return `<div class="dana-qris-wrap">${badgeTagihan}<img src="${S.qrisImg}" class="custom-qris-full" alt="QRIS Warung"></div>`;
+  }
+
+  // Tampilan QRIS Bawaan Persis Seperti DANA Bisnis
   return `
-    ${totalAmount>0?`<div style="background:var(--soft);color:var(--ink);padding:10px 14px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600">Total Tagihan:</span><b class="mono" style="font-size:20px;color:var(--primary)">${rp(totalAmount)}</b></div>`:''}
-    <div class="qris-card-box">
-      <div class="qris-head">
-        <div style="text-align:left;line-height:1"><b style="font-size:20px;letter-spacing:1px;font-weight:900">QRIS</b><span style="display:block;font-size:9px;color:#64748B">QR Code Standar Pembayaran Nasional</span></div>
-        <div style="font-weight:900;color:#1E3A8A;font-size:13px;border:1.5px solid #1E3A8A;padding:2px 6px;border-radius:6px">GPN</div>
+    <div class="dana-qris-wrap">
+      ${badgeTagihan}
+      <div class="dana-qris-title">Office One, Konter</div>
+      <div class="dana-qris-nmid">NMID : ID1026659087120</div>
+      <div class="dana-qris-logo">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke-width:2.5"><path d="M3 7V5h2M19 5h2v2M21 17v2h-2M5 19H3v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/></svg>
+        QRIS
       </div>
-      <div class="qris-merchant">Office One, Konter</div>
-      <div class="qris-nmid">NMID : ID1026659087120 • A01</div>
-      <div class="qris-qr-frame">
-        <img src="${imgSrc}" alt="QRIS Office One, Konter">
+      <div class="dana-qris-card">
+        <div class="dana-qris-qr-area">
+          <img src="${DEFAULT_QRIS_URL}" alt="QRIS Office One, Konter">
+        </div>
+        <div class="dana-qris-banner">DANA <span class="dot"></span> BISNIS</div>
       </div>
-      <div class="qris-foot">SATU QRIS UNTUK SEMUA</div>
     </div>
   `;
 }
 
 function openQuickQris(tab='qris'){
   const tot = cartTotal();
-  sheet(`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h3 style="margin:0">Pembayaran Digital</h3>
-      <button onclick="closeSheet()" style="width:32px;height:32px;border-radius:50%;background:var(--bg);font-weight:800">✕</button>
-    </div>
-    <div class="qris-tabs">
-      <button class="${tab==='qris'?'on':''}" onclick="openQuickQris('qris')">📱 QRIS Warung</button>
-      <button class="${tab==='seabank'?'on':''}" onclick="openQuickQris('seabank')">🧡 SeaBank</button>
-    </div>
+  $('qrisFull').classList.add('on');
+  $('fsTabQris').classList.toggle('on', tab==='qris');
+  $('fsTabSb').classList.toggle('on', tab==='seabank');
+
+  $('qrisFsBody').innerHTML = `
     ${tab==='qris'
       ? buildQrisCardHTML(tot)
-      : `${tot>0?`<div style="background:var(--soft);padding:10px 14px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600">Total Tagihan:</span><b class="mono" style="font-size:20px;color:var(--primary)">${rp(tot)}</b></div>`:''}
-         <div class="seabank-box">
-           <small>TRANSFER BANK • SEABANK</small>
-           <div class="rek mono">${esc(S.seabank||'901607761619')}</div>
-           <div style="font-size:13px;font-weight:600">a.n. ${esc(S.owner)} (${esc(S.store)})</div>
-           <button class="copy-btn" onclick="copySeaBank()">📋 Salin No. Rekening</button>
+      : `<div style="width:100%;max-width:340px">
+           ${tot>0?`<div style="background:#fff;border:1px solid #E2E8F0;padding:12px 16px;border-radius:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700;color:#475569">Total Tagihan:</span><b class="mono" style="font-size:20px;color:#1D4ED8">${rp(tot)}</b></div>`:''}
+           <div class="seabank-box">
+             <small>TRANSFER BANK • SEABANK</small>
+             <div class="rek mono">${esc(S.seabank||'901607761619')}</div>
+             <div style="font-size:13px;font-weight:600">a.n. ${esc(S.owner)} (${esc(S.store)})</div>
+             <button class="copy-btn" onclick="copySeaBank()">📋 Salin No. Rekening</button>
+           </div>
          </div>`
     }
     ${tot>0
-      ? `<button class="btn btn-primary" style="margin-top:14px" onclick="closeSheet();payMethod='QRIS';digitalTab='${tab}';finishPay()">✓ Konfirmasi Sudah Dibayar (${rp(tot)})</button>`
-      : `<button class="btn btn-ghost" style="margin-top:14px" onclick="closeSheet()">Tutup</button>`
+      ? `<button class="btn btn-primary" style="max-width:340px;margin-top:16px;box-shadow:0 6px 18px rgba(0,0,0,.15)" onclick="closeQuickQris();payMethod='QRIS';digitalTab='${tab}';finishPay()">✓ Konfirmasi Sudah Dibayar (${rp(tot)})</button>`
+      : ''
     }
-  `);
+  `;
+}
+function closeQuickQris(){
+  $('qrisFull').classList.remove('on');
 }
 
 /* KASIR */
@@ -840,14 +876,14 @@ function handleQrisUpload(input){
     const img=new Image();
     img.onload=()=>{
       const canvas=document.createElement('canvas');
-      const maxW=600;
+      const maxW=800;
       const scale=Math.min(1,maxW/img.width);
       canvas.width=img.width*scale;
       canvas.height=img.height*scale;
       canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-      S.qrisImg=canvas.toDataURL('image/jpeg',0.82);
+      S.qrisImg=canvas.toDataURL('image/jpeg',0.85);
       save();
-      toast('Foto QRIS custom tersimpan ✓');
+      toast('Foto QRIS tersimpan ✓');
       if(cur==='bayar') renderQrisBox();
       if(cur==='profil') renderProfil();
     };
@@ -1053,7 +1089,7 @@ function renderProfil(){const all=S.trx,m=all.reduce((a,b)=>a+b.total,0),cust=ne
  <div class="stats3"><div><small>Total omzet</small><b class="mono">${rp(m)}</b></div><div><small>Transaksi</small><b class="mono">${all.length}</b></div><div><small>Pelanggan</small><b class="mono">${cust}</b></div></div>
  <div class="sec-title">Tema Aplikasi</div><div class="theme-pick"><button class="${S.theme==='biru'?'on':''}" onclick="setTheme('biru');renderProfil()"><div class="sw"><i style="background:#1F4FD8"></i><i style="background:#0F172A"></i><i style="background:#FACC15"></i></div>Biru Tegas</button><button class="${S.theme==='petir'?'on':''}" onclick="setTheme('petir');renderProfil()"><div class="sw"><i style="background:#FFD400"></i><i style="background:#E8423A"></i><i style="background:#2B1D0E"></i></div>Kuning Petir ⚡</button></div>
  <div class="sec-title">Pembayaran Digital</div><div class="card list set">
-   ${row('qr','QRIS Warung (Tersemat)',S.qrisImg?'Custom ✓':'Office One, Konter ✓','openQrisSettings()')}
+   ${row('qr','QRIS Warung (Tersemat)',S.qrisImg?'Foto Custom ✓':'Office One, Konter ✓','openQrisSettings()')}
    ${row('card','Rekening SeaBank',S.seabank||'901607761619','editSeaBank()')}
  </div>
  <div class="sec-title">Toko</div><div class="card list set">${row('store','Info Toko',S.store,'editProfile()')}${row('clock','Jam Buka','06.00–22.00',"toast('Jam buka disimpan')")}${row('money','Target Harian',rp(S.target),'editTarget()')}</div>
@@ -1063,8 +1099,8 @@ function renderProfil(){const all=S.trx,m=all.reduce((a,b)=>a+b.total,0),cust=ne
 function openQrisSettings(){
   sheet(`<h3>QRIS Warung Tersemat</h3>
   ${buildQrisCardHTML(0)}
-  <button class="btn btn-primary" style="margin-top:12px" onclick="closeSheet();$('qrisFile').click()">⬆️ Ganti dengan Foto QRIS Lain</button>
-  ${S.qrisImg?`<button class="btn btn-ghost" style="margin-top:8px" onclick="S.qrisImg='';save();closeSheet();renderProfil();toast('Kembali ke QRIS Office One, Konter')">Kembalikan ke QRIS Bawaan</button>`:''}`);
+  <button class="btn btn-primary" style="margin-top:14px" onclick="closeSheet();$('qrisFile').click()">⬆️ Upload / Ganti Foto QRIS Lain</button>
+  ${S.qrisImg?`<button class="btn btn-ghost" style="margin-top:8px" onclick="S.qrisImg='';save();closeSheet();renderProfil();toast('Kembali ke QRIS DANA Bisnis bawaan')">Kembalikan ke QRIS Bawaan</button>`:''}`);
 }
 function editSeaBank(){
   sheet(`<h3>Nomor Rekening SeaBank</h3>
