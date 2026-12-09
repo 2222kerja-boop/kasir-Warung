@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1F4FD8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Kasir Toko</title>
-<link rel="manifest" href='data:application/manifest+json,{"name":"Kasir Toko","short_name":"KasirToko","start_url":".","display":"standalone","background_color":"#EEF1F6","theme_color":"#1F4FD8"}'>
+<title>Kasir Office One</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Kasir Office One","short_name":"KasirToko","start_url":".","display":"standalone","background_color":"#EEF1F6","theme_color":"#1F4FD8"}'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -206,11 +206,8 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
 .dana-qris-qr-area img{width:100%;max-width:270px;aspect-ratio:1/1;object-fit:contain;position:relative;z-index:2;display:block;background:#fff}
 .dana-qris-banner{background:#0E4DA4;color:#fff;padding:11px 12px;font-weight:800;font-size:14px;letter-spacing:1.2px;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;z-index:3}
 .dana-qris-banner span.dot{width:14px;height:14px;border-radius:50%;background:#38BDF8;display:inline-block;border:2px solid #fff}
-
-/* Foto QRIS Custom Ukuran Penuh Tanpa Bingkai Ganda */
 .custom-qris-full{width:100%;max-width:350px;margin:0 auto;display:block;border-radius:16px;box-shadow:0 8px 26px rgba(0,0,0,.14);border:1px solid #E2E8F0;background:#fff;object-fit:contain;max-height:60dvh}
 
-/* Layar Penuh (Full-Screen Overlay) Saat Tekan Pin QRIS */
 .qris-fullscreen{position:absolute;inset:0;background:#F3F4F6;z-index:65;display:none;flex-direction:column;padding:calc(14px + var(--safe-t)) 16px calc(18px + var(--safe-b));overflow-y:auto}
 .qris-fullscreen.on{display:flex;animation:fade .2s ease}
 .qris-fs-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6px 0}
@@ -313,7 +310,7 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
   <div>
     <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px">
       <div style="width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.2);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg></div>
-      Kasir Toko
+      Kasir Office One
     </div>
     <div class="art">
       <div class="sun" id="sunEl"></div>
@@ -503,6 +500,7 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
   <div class="hdr">
     <button class="icon-btn" onclick="drawer(true)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="grow"><h1>Laporan Penjualan</h1><p id="lapSub">Hari ini</p></div>
+    <button class="icon-btn" onclick="exportExcelCSV()" title="Simpan Laporan ke File"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button>
   </div>
   <div class="scroll" id="laporanBody"></div>
 </section>
@@ -520,12 +518,12 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
 <section class="screen" id="profil">
   <div class="hdr">
     <button class="icon-btn" onclick="drawer(true)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="grow"><h1>Profil</h1><p>Akun & pengaturan toko</p></div>
+    <div class="grow"><h1>Profil & File</h1><p>Penyimpanan HP & pengaturan toko</p></div>
   </div>
   <div class="scroll" id="profilBody"></div>
 </section>
 
-<!-- LAYAR PENUH QRIS WARUNG (ALA DANA BISNIS) -->
+<!-- LAYAR PENUH QRIS WARUNG -->
 <div class="qris-fullscreen" id="qrisFull">
   <div class="qris-tabs" style="max-width:340px;width:100%;margin:0 auto 10px">
     <button class="on" id="fsTabQris" onclick="openQuickQris('qris')">📱 QRIS Warung</button>
@@ -553,7 +551,7 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
 <aside class="drawer" id="drawer">
   <div class="top"><div class="avatar" id="dAv">BS</div><b id="dName" style="font-size:16px">Bu Sari</b><div style="font-size:12px;opacity:.85" id="dStore">Office One, Konter • Buka</div></div>
   <nav id="dnav"></nav>
-  <div class="foot"><button class="btn btn-ghost" style="height:44px" onclick="closeShop()">Tutup Toko</button><small>Kasir Toko Pro v2.2</small></div>
+  <div class="foot"><button class="btn btn-ghost" style="height:44px" onclick="closeShop()">Tutup Toko</button><small>Kasir Office One • Penyimpanan Internal</small></div>
 </aside>
 
 <div class="sheet-wrap" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheetBody"></div></div>
@@ -563,7 +561,6 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
 </div>
 
 <script>
-// Payload QRIS Permanen: Office One, Konter (NMID: ID1026659087120)
 const QRIS_PAYLOAD = "00020101021126610014ID.CO.BRI.WWW01189360091500000000000215ID10266590871200303UMI51440014ID.CO.QRIS.WWW0215ID10266590871200303UMI5204481253033605802ID5918Office One, Konter6010MUARA ENIM61053117162070703A016304B19A";
 const DEFAULT_QRIS_URL = "https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=4&data=" + encodeURIComponent(QRIS_PAYLOAD);
 
@@ -615,8 +612,39 @@ let S=JSON.parse(localStorage.getItem('kasirToko')||'null')||{
 if(!S.seabank) S.seabank='901607761619';
 if(S.store==='Toko Berkah Jaya') S.store='Office One, Konter';
 
+/* PENYIMPANAN PERMANEN INDEXEDDB + PERSISTENT STORAGE ANDROID */
+let idb=null;
+(function initNativeStorage(){
+  if(navigator.storage && navigator.storage.persist){
+    navigator.storage.persist().catch(()=>{});
+  }
+  const req=indexedDB.open('KasirOfficeOneDB',1);
+  req.onupgradeneeded=e=>{e.target.result.createObjectStore('store');};
+  req.onsuccess=e=>{
+    idb=e.target.result;
+    const tx=idb.transaction('store','readonly');
+    const getReq=tx.objectStore('store').get('mainData');
+    getReq.onsuccess=()=>{
+      if(getReq.result && !localStorage.getItem('kasirToko')){
+        S=getReq.result;
+        localStorage.setItem('kasirToko',JSON.stringify(S));
+        go(cur,true);
+      }
+    };
+  };
+})();
+
+function save(){
+  localStorage.setItem('kasirToko',JSON.stringify(S));
+  if(idb){
+    try{
+      const tx=idb.transaction('store','readwrite');
+      tx.objectStore('store').put(S,'mainData');
+    }catch(e){}
+  }
+}
+
 let cart={},cat='Semua',hist=['splash'],cur='splash',scanned=null,scanQty=1,scanMode='jual',payMethod='Tunai',digitalTab='qris',stokF='all',lapPeriod='today',lastTrx=null;
-const save=()=>localStorage.setItem('kasirToko',JSON.stringify(S));
 const P=id=>S.products.find(p=>p.id===id);
 const low=()=>S.products.filter(p=>p.stock<=p.min);
 const today=()=>{const d=new Date().toDateString();return S.trx.filter(t=>new Date(t.time).toDateString()===d)};
@@ -663,26 +691,24 @@ function renderHome(){const g=greet(),t=today();
  $('hGreet').textContent=`Selamat ${g.w}, ${S.owner}`;$('hStore').textContent=S.store+' • Buka';
  $('hSales').textContent=rp(t.reduce((a,b)=>a+b.total,0));$('hTrx').textContent=t.length;$('hProfit').textContent=rp(t.reduce((a,b)=>a+b.profit,0));
  $('bellBadge').textContent=low().length;$('bellBadge').style.display=low().length?'grid':'none';
- const sc=[['Kasir','cart','kasir'],['Scan','scan','scan'],['QRIS Warung','qr','qris_pin'],['Stok','box','stok'],['Kulakan','truck','kulakan'],['Kasbon','book','kasbon'],['Laporan','chart','laporan'],['Kalkulator','calc','calc']];
- $('shortcuts').innerHTML=sc.map(([l,i,t])=>`<button class="sc" onclick="${t==='kulakan'?'openRestock()':t==='qris_pin'?'openQuickQris()':`go('${t}')`}"><div class="ico">${ic(i)}${t==='stok'&&low().length?`<span class="badge">${low().length}</span>`:''}</div>${l}</button>`).join('');
+ const sc=[['Kasir','cart','kasir'],['Scan','scan','scan'],['QRIS Warung','qr','qris_pin'],['Stok','box','stok'],['Kulakan','truck','kulakan'],['Kasbon','book','kasbon'],['Laporan','chart','laporan'],['Simpan File','save','save_file']];
+ $('shortcuts').innerHTML=sc.map(([l,i,t])=>`<button class="sc" onclick="${t==='kulakan'?'openRestock()':t==='qris_pin'?'openQuickQris()':t==='save_file'?'openBackupSheet()':`go('${t}')`}"><div class="ico">${ic(i)}${t==='stok'&&low().length?`<span class="badge">${low().length}</span>`:''}</div>${l}</button>`).join('');
  const L=low().slice(0,4);
  $('lowList').innerHTML=L.length?L.map(p=>`<div class="it" onclick="restockOne(${p.id})" style="cursor:pointer"><div class="thumb">${p.e}</div><div class="t"><b>${esc(p.name)}</b><span>Min. ${p.min} ${esc(p.unit)}</span></div><span class="chip-w">sisa ${p.stock} ${esc(p.unit)}</span></div>`).join(''):'<div class="empty">Semua stok aman 👍</div>';
  const R=S.trx.slice(-3).reverse();
  $('recentList').innerHTML=R.length?R.map(trxRow).join(''):'<div class="empty">Belum ada transaksi hari ini.<br>Ketuk <b>Mulai Jual</b> untuk mulai.</div>';}
 const trxRow=t=>`<div class="it" onclick="showReceipt(${t.no})" style="cursor:pointer"><div class="thumb">${t.method.includes('QRIS')||t.method==='SeaBank'?'📱':t.method==='Kasbon'?'📒':'💵'}</div><div class="t"><b class="mono">#${String(t.no).padStart(4,'0')}</b><span>${new Date(t.time).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})} • ${esc(t.method)}${t.cust?' • '+esc(t.cust):''}</span></div><b class="mono">${rp(t.total)}</b></div>`;
 
-/* TAMPILAN QRIS BESAR ALA DANA BISNIS (BEBAS BINGKAI GANDA) */
+/* TAMPILAN QRIS BESAR ALA DANA BISNIS */
 function buildQrisCardHTML(totalAmount=0){
   const badgeTagihan = totalAmount>0
     ? `<div style="background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;padding:8px 16px;border-radius:99px;margin-bottom:12px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px"><span>Tagihan:</span><b class="mono" style="font-size:18px;color:#1D4ED8">${rp(totalAmount)}</b></div>`
     : '';
 
-  // Jika user meng-upload gambar JPG sendiri, tampilkan penuh ukuran besar tanpa bingkai ganda
   if(S.qrisImg){
     return `<div class="dana-qris-wrap">${badgeTagihan}<img src="${S.qrisImg}" class="custom-qris-full" alt="QRIS Warung"></div>`;
   }
 
-  // Tampilan QRIS Bawaan Persis Seperti DANA Bisnis
   return `
     <div class="dana-qris-wrap">
       ${badgeTagihan}
@@ -727,9 +753,7 @@ function openQuickQris(tab='qris'){
     }
   `;
 }
-function closeQuickQris(){
-  $('qrisFull').classList.remove('on');
-}
+function closeQuickQris(){$('qrisFull').classList.remove('on');}
 
 /* KASIR */
 function renderKasir(){const cats=['Semua',...new Set(S.products.map(p=>p.cat))];
@@ -760,7 +784,7 @@ function renderCartbar(){const n=cartItems().reduce((a,b)=>a+b.q,0);
  $('cartbar').classList.toggle('hide',!(n&&cur==='kasir'));$('cbCount').textContent=n+' item';$('cbTotal').textContent=rp(cartTotal());}
 function clearCart(){cart={};toast('Keranjang dikosongkan');go('kasir');}
 
-/* SCAN KAMERA ASLI (html5-qrcode) */
+/* SCAN KAMERA ASLI */
 let html5Qr=null,camRunning=false,torchOn=false,scanLock=false;
 document.querySelectorAll('#scanModes .chip').forEach(b=>b.onclick=()=>{scanMode=b.dataset.m;document.querySelectorAll('#scanModes .chip').forEach(x=>x.classList.toggle('on',x===b))});
 
@@ -768,7 +792,7 @@ async function startCamera(){
   scanLock=false;torchOn=false;$('torchBtn').classList.remove('torch-on');
   $('scanStatus').textContent='Membuka kamera belakang...';
   if(typeof Html5Qrcode==='undefined'){
-    $('scanStatus').textContent='Library scanner gagal dimuat. Gunakan tombol Ketik Kode Manual.';
+    $('scanStatus').textContent='Scanner belum siap. Gunakan tombol Ketik Kode Manual.';
     return;
   }
   try{
@@ -784,7 +808,7 @@ async function startCamera(){
     $('scanStatus').textContent='Arahkan kamera ke barcode kemasan';
   }catch(err){
     camRunning=false;
-    $('scanStatus').innerHTML='Kamera tidak dapat diakses.<br><small>Pastikan izin kamera aktif & dibuka via HTTPS, atau ketuk tombol di bawah.</small>';
+    $('scanStatus').innerHTML='Kamera tidak dapat diakses.<br><small>Pastikan izin kamera diizinkan di pengaturan HP.</small>';
   }
 }
 
@@ -847,7 +871,7 @@ function renderHasil(){const p=P(scanned);if(!p)return;
  :scanMode==='stok'?`<button class="btn btn-primary" onclick="P(${p.id}).stock+=scanQty;save();toast('Stok ${esc(p.name)} ditambah');go('scan')">Simpan Stok</button>`
  :`<button class="btn btn-primary" onclick="go('scan')">Scan Lagi</button>`;}
 
-/* BAYAR + QRIS PERMANEN & SEABANK */
+/* BAYAR + QRIS & SEABANK */
 document.querySelectorAll('#methods button').forEach(b=>b.onclick=()=>{payMethod=b.dataset.m;renderBayar()});
 function switchDigitalTab(tab){
   digitalTab=tab;
@@ -1020,11 +1044,30 @@ function saveEditProduct(id){const p=P(id);if(!p)return;
 function deleteProduct(id){if(!confirm('Hapus barang ini dari daftar?'))return;
  S.products=S.products.filter(x=>x.id!==id);delete cart[id];save();closeSheet();toast('Barang dihapus');renderStok();}
 
-/* LAPORAN */
+/* LAPORAN & EKSPOR EXCEL CSV */
 function filteredTrx(){const now=Date.now(),dayMs=86400000;
  if(lapPeriod==='today')return today();
  if(lapPeriod==='7d')return S.trx.filter(t=>now-t.time<=7*dayMs);
  return S.trx.filter(t=>now-t.time<=30*dayMs);}
+
+function exportExcelCSV(){
+  const t=filteredTrx();
+  if(!t.length) return toast('Belum ada transaksi untuk disimpan');
+  let csv='No Struk,Tanggal,Jam,Metode Bayar,Pelanggan,Daftar Barang,Total Penjualan,Laba Kotor\n';
+  t.forEach(x=>{
+    const d=new Date(x.time);
+    const tgl=d.toLocaleDateString('id-ID');
+    const jam=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    const brg=x.items.map(i=>`${i.name} (${i.q}x)`).join(' | ');
+    csv+=`"#${String(x.no).padStart(4,'0')}","${tgl}","${jam}","${x.method}","${x.cust||'-'}","${brg}",${x.total},${x.profit}\n`;
+  });
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`Laporan-${S.store.replace(/[^a-zA-Z0-9]/g,'_')}-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  toast('File Laporan Excel (.csv) tersimpan di HP ✓');
+}
 
 function renderLaporan(){const t=filteredTrx(),tot=t.reduce((a,b)=>a+b.total,0),pr=t.reduce((a,b)=>a+b.profit,0);
  $('lapSub').textContent={today:'Hari ini','7d':'7 hari terakhir','30d':'30 hari terakhir'}[lapPeriod];
@@ -1037,6 +1080,7 @@ function renderLaporan(){const t=filteredTrx(),tot=t.reduce((a,b)=>a+b.total,0),
   <button class="chip ${lapPeriod==='30d'?'on':''}" onclick="lapPeriod='30d';renderLaporan()">30 Hari</button>
  </div>
  <div class="hero"><small>Omzet (${$('lapSub').textContent.toLowerCase()})</small><div class="big mono">${rp(tot)}</div><div class="row"><div><span>Transaksi</span><b class="mono">${t.length}</b></div><div><span>Laba kotor</span><b class="mono">${rp(pr)}</b></div>${lapPeriod==='today'?`<div><span>Target</span><b class="mono">${Math.round(tot/S.target*100)}%</b></div>`:''}</div></div>
+ <button class="btn btn-ghost" style="margin-top:12px" onclick="exportExcelCSV()">📊 Simpan Laporan ke File Excel (.csv)</button>
  <div class="sec-title">Penjualan per Jam</div><div class="card" style="padding-bottom:28px"><div class="bars-chart">${byH.map((v,i)=>`<div style="height:${v/mx*100}%"><span>${6+i*2}</span></div>`).join('')}</div></div>
  <div class="sec-title">Metode Bayar</div><div class="stats3" style="margin-top:0;grid-template-columns:repeat(2,1fr)">${Object.entries(by).map(([k,v])=>`<div><small>${k}</small><b class="mono">${rp(v)}</b></div>`).join('')}</div>
  <div class="sec-title">Barang Terlaris</div><div class="card list">${T.length?T.map(([n,q],i)=>`<div class="it"><b class="mono" style="width:20px">${i+1}</b><div class="t"><b>${esc(n)}</b></div><span class="mono">${q} terjual</span></div>`).join(''):'<div class="empty">Belum ada penjualan</div>'}</div>
@@ -1082,19 +1126,24 @@ function processKasbon(idx){const k=S.kasbon[idx];if(!k)return;
  else{toast('Cicilan '+rp(pay)+' dicatat');}
  save();closeSheet();renderKasbon();}
 
-/* PROFIL & PENGATURAN QRIS / SEABANK */
+/* PROFIL & PENYIMPANAN FILE HP */
 function renderProfil(){const all=S.trx,m=all.reduce((a,b)=>a+b.total,0),cust=new Set(S.kasbon.map(k=>k.name)).size;
  const row=(i,t,v,fn)=>`<div class="it" onclick="${fn}"><div class="ico">${ic(i)}</div><div class="t"><b style="font-size:14px">${t}</b></div><span class="v">${esc(v)}</span><svg viewBox="0 0 24 24" style="width:16px;height:16px;color:var(--muted)"><path d="M9 6l6 6-6 6"/></svg></div>`;
  $('profilBody').innerHTML=`<div class="card pcard"><div class="avatar">${esc(initials(S.owner))}</div><div style="flex:1"><b style="font-size:17px">${esc(S.owner)}</b><div style="font-size:12px;color:var(--muted)">Pemilik • ${esc(S.store)}</div></div><button class="btn btn-ghost btn-sm" onclick="editProfile()">Edit</button></div>
  <div class="stats3"><div><small>Total omzet</small><b class="mono">${rp(m)}</b></div><div><small>Transaksi</small><b class="mono">${all.length}</b></div><div><small>Pelanggan</small><b class="mono">${cust}</b></div></div>
- <div class="sec-title">Tema Aplikasi</div><div class="theme-pick"><button class="${S.theme==='biru'?'on':''}" onclick="setTheme('biru');renderProfil()"><div class="sw"><i style="background:#1F4FD8"></i><i style="background:#0F172A"></i><i style="background:#FACC15"></i></div>Biru Tegas</button><button class="${S.theme==='petir'?'on':''}" onclick="setTheme('petir');renderProfil()"><div class="sw"><i style="background:#FFD400"></i><i style="background:#E8423A"></i><i style="background:#2B1D0E"></i></div>Kuning Petir ⚡</button></div>
+ <div class="sec-title">Penyimpanan & Ekspor File HP</div><div class="card list set">
+   ${row('save','Simpan Database ke Memori HP','File .JSON','exportBackup()')}
+   ${row('chart','Simpan Laporan Penjualan','File Excel .CSV','exportExcelCSV()')}
+   ${row('box','Muat / Pulihkan File dari HP','Pilih File','openBackupSheet()')}
+ </div>
  <div class="sec-title">Pembayaran Digital</div><div class="card list set">
    ${row('qr','QRIS Warung (Tersemat)',S.qrisImg?'Foto Custom ✓':'Office One, Konter ✓','openQrisSettings()')}
    ${row('card','Rekening SeaBank',S.seabank||'901607761619','editSeaBank()')}
  </div>
- <div class="sec-title">Toko</div><div class="card list set">${row('store','Info Toko',S.store,'editProfile()')}${row('clock','Jam Buka','06.00–22.00',"toast('Jam buka disimpan')")}${row('money','Target Harian',rp(S.target),'editTarget()')}</div>
- <div class="sec-title">Aplikasi & Data</div><div class="card list set">${row('print','Printer Struk','Browser Print',"window.print()")}${row('save','Cadangan & Pulihkan Data','Backup JSON','openBackupSheet()')}</div>
- <button class="btn btn-danger" onclick="resetData()">Reset Data Demo</button><button class="btn btn-ghost" style="margin-top:8px" onclick="go('splash')">Keluar</button>`;}
+ <div class="sec-title">Tema & Toko</div>
+ <div class="theme-pick" style="margin-bottom:10px"><button class="${S.theme==='biru'?'on':''}" onclick="setTheme('biru');renderProfil()"><div class="sw"><i style="background:#1F4FD8"></i><i style="background:#0F172A"></i><i style="background:#FACC15"></i></div>Biru Tegas</button><button class="${S.theme==='petir'?'on':''}" onclick="setTheme('petir');renderProfil()"><div class="sw"><i style="background:#FFD400"></i><i style="background:#E8423A"></i><i style="background:#2B1D0E"></i></div>Kuning Petir ⚡</button></div>
+ <div class="card list set">${row('store','Info Toko',S.store,'editProfile()')}${row('money','Target Harian',rp(S.target),'editTarget()')}${row('print','Printer Struk','Bluetooth / Print',"window.print()")}</div>
+ <button class="btn btn-danger" onclick="resetData()">Kosongkan Semua Transaksi</button>`;}
 
 function openQrisSettings(){
   sheet(`<h3>QRIS Warung Tersemat</h3>
@@ -1108,32 +1157,36 @@ function editSeaBank(){
   <button class="btn btn-primary" onclick="S.seabank=$('sb_in').value.trim()||'901607761619';save();closeSheet();renderProfil();toast('Rekening SeaBank disimpan')">Simpan</button>`);
 }
 
-function openBackupSheet(){sheet(`<h3>Cadangan & Pulihkan Data</h3>
- <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Simpan file cadangan agar data stok, transaksi, dan kasbon aman saat berganti HP.</p>
- <button class="btn btn-primary" onclick="exportBackup()">⬇️ Download File Backup (.json)</button>
- <button class="btn btn-ghost" style="margin-top:8px" onclick="$('importFile').click()">⬆️ Pulihkan dari File Backup</button>`);}
+function openBackupSheet(){sheet(`<h3>Simpan & Pulihkan File HP</h3>
+ <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Data otomatis tersimpan di memori internal aplikasi. Gunakan tombol di bawah untuk menyimpan salinan file ke folder Download HP.</p>
+ <button class="btn btn-primary" onclick="exportBackup()">💾 Simpan Database ke File HP (.json)</button>
+ <button class="btn btn-ghost" style="margin-top:8px" onclick="closeSheet();exportExcelCSV()">📊 Simpan Laporan Excel (.csv)</button>
+ <button class="btn btn-ghost" style="margin-top:8px" onclick="$('importFile').click()">📂 Buka File Cadangan dari HP</button>`);}
 function exportBackup(){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`backup-kasir-${new Date().toISOString().slice(0,10)}.json`;a.click();
- closeSheet();toast('File backup diunduh ✓');}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Database-Kasir-${new Date().toISOString().slice(0,10)}.json`;a.click();
+ closeSheet();toast('File database tersimpan di folder Download ✓');}
 function handleImport(input){const file=input.files[0];if(!file)return;
  const reader=new FileReader();reader.onload=e=>{try{const data=JSON.parse(e.target.result);
   if(!Array.isArray(data.products)||!Array.isArray(data.trx))throw new Error();
-  S=data;save();closeSheet();toast('Data berhasil dipulihkan ✓');go('home');}catch{toast('Format file backup tidak valid');}};
+  S=data;save();closeSheet();toast('Data dari file berhasil dimuat ✓');go('home');}catch{toast('Format file tidak sesuai');}};
  reader.readAsText(file);input.value='';}
 
 function editProfile(){sheet(`<h3>Edit Profil</h3><div class="field"><input id="ep_o" value="${esc(S.owner)}" style="font-family:inherit;font-size:15px;font-weight:600"></div><div class="field"><input id="ep_s" value="${esc(S.store)}" style="font-family:inherit;font-size:15px;font-weight:600"></div><button class="btn btn-primary" onclick="S.owner=$('ep_o').value.trim()||S.owner;S.store=$('ep_s').value.trim()||S.store;save();closeSheet();go(cur,true);toast('Profil disimpan')">Simpan</button>`);}
 function editTarget(){sheet(`<h3>Target Penjualan Harian</h3><div class="field"><span class="mono" style="color:var(--muted)">Rp</span><input id="et" inputmode="numeric" value="${S.target.toLocaleString('id-ID')}" oninput="fmtInput(this)"></div><button class="btn btn-primary" onclick="S.target=num($('et').value)||S.target;save();closeSheet();renderProfil();toast('Target disimpan')">Simpan</button>`);}
-function resetData(){if(!confirm('Hapus semua transaksi dan kembalikan stok awal?'))return;localStorage.removeItem('kasirToko');location.reload();}
+function resetData(){if(!confirm('Hapus semua riwayat transaksi dan reset stok ke awal?'))return;
+ localStorage.removeItem('kasirToko');
+ if(idb){try{idb.transaction('store','readwrite').objectStore('store').clear();}catch(e){}}
+ location.reload();}
 
 /* DRAWER */
 function renderDrawer(){$('dAv').textContent=initials(S.owner);$('dName').textContent=S.owner;$('dStore').textContent=S.store+' • Buka';
- const G=[['Utama',[['Beranda','home','home'],['Kasir','cart','kasir'],['Scan Barcode','scan','scan'],['QRIS Warung (Pin)','qr','qris_pin'],['Kalkulator','calc','calc']]],['Barang',[['Stok Barang','box','stok',low().length],['Kulakan / Barang Masuk','truck','kulakan']]],['Keuangan',[['Laporan Penjualan','chart','laporan'],['Kasbon Pelanggan','book','kasbon',S.kasbon.filter(k=>!k.paid).length]]],['Lainnya',[['Profil & Pengaturan','gear','profil'],['Ganti Tema','palette','theme']]]];
- $('dnav').innerHTML=G.map(([h,items])=>`<h6>${h}</h6>`+items.map(([l,i,t,b])=>`<button class="${t===cur?'on':''}" onclick="${t==='kulakan'?'openRestock()':t==='qris_pin'?'drawer(false);openQuickQris()':t==='theme'?"setTheme(S.theme==='biru'?'petir':'biru');renderDrawer();go(cur,true)":`go('${t}')`}">${ic(i)}${l}${b?`<span class="b">${b}</span>`:''}</button>`).join('')).join('');}
+ const G=[['Utama',[['Beranda','home','home'],['Kasir','cart','kasir'],['Scan Barcode','scan','scan'],['QRIS Warung (Pin)','qr','qris_pin'],['Kalkulator','calc','calc']]],['Barang & File',[['Stok Barang','box','stok',low().length],['Kulakan / Barang Masuk','truck','kulakan'],['Simpan ke File HP','save','save_file']]],['Keuangan',[['Laporan Penjualan','chart','laporan'],['Kasbon Pelanggan','book','kasbon',S.kasbon.filter(k=>!k.paid).length]]],['Lainnya',[['Profil & Pengaturan','gear','profil'],['Ganti Tema','palette','theme']]]];
+ $('dnav').innerHTML=G.map(([h,items])=>`<h6>${h}</h6>`+items.map(([l,i,t,b])=>`<button class="${t===cur?'on':''}" onclick="${t==='kulakan'?'openRestock()':t==='qris_pin'?'drawer(false);openQuickQris()':t==='save_file'?'drawer(false);openBackupSheet()':t==='theme'?"setTheme(S.theme==='biru'?'petir':'biru');renderDrawer();go(cur,true)":`go('${t}')`}">${ic(i)}${l}${b?`<span class="b">${b}</span>`:''}</button>`).join('')).join('');}
 function drawer(o){$('drawer').classList.toggle('on',o);$('scrim').classList.toggle('on',o);}
-function closeShop(){drawer(false);const t=today();sheet(`<h3>Tutup Toko 🌙</h3><div class="stats3" style="margin:0 0 14px"><div><small>Omzet</small><b class="mono">${rp(t.reduce((a,b)=>a+b.total,0))}</b></div><div><small>Transaksi</small><b class="mono">${t.length}</b></div><div><small>Laba</small><b class="mono">${rp(t.reduce((a,b)=>a+b.profit,0))}</b></div></div><p style="font-size:13px;color:var(--muted);margin-bottom:12px">Terima kasih atas kerja kerasnya hari ini, ${esc(S.owner)}!</p><button class="btn btn-primary" onclick="closeSheet();go('splash')">Tutup & Keluar</button>`);}
+function closeShop(){drawer(false);const t=today();sheet(`<h3>Tutup Toko 🌙</h3><div class="stats3" style="margin:0 0 14px"><div><small>Omzet</small><b class="mono">${rp(t.reduce((a,b)=>a+b.total,0))}</b></div><div><small>Transaksi</small><b class="mono">${t.length}</b></div><div><small>Laba</small><b class="mono">${rp(t.reduce((a,b)=>a+b.profit,0))}</b></div></div><p style="font-size:13px;color:var(--muted);margin-bottom:12px">Simpan laporan hari ini ke file HP sebelum menutup toko?</p><button class="btn btn-primary" onclick="exportExcelCSV();closeSheet()">📊 Simpan Laporan & Tutup</button><button class="btn btn-ghost" style="margin-top:8px" onclick="closeSheet();go('splash')">Tutup Tanpa Simpan File</button>`);}
 
 /* UTIL */
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900);}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200);}
 function sheet(h){$('sheetBody').innerHTML=h;$('sheet').classList.add('on');}
 function closeSheet(){$('sheet').classList.remove('on');}
 
